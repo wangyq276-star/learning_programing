@@ -41,3 +41,9 @@ venv/
 Thumbs.db
 Desktop.ini
 .DS_Store
+*:Zone.Identifier
+
+# ---- 一些训练数据和数据库文件 ----
+*.db
+*.jpg
+images/
