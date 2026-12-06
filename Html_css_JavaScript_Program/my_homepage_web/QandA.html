@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q&amp;A - FireFlies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 导航栏：每个页面都有，包含指向所有页面的链接 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">FireFlies</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about_me.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hobby.html">我的爱好</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="QandA.html">Q&amp;A</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+
+        <h1 class="section-title mb-4">常见问题 Q&amp;A</h1>
+
+        <!-- Bootstrap 手风琴组件 -->
+        <div class="accordion shadow-sm" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        这个网站是用什么做的？
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        主要使用了 HTML、CSS、Bootstrap 5 框架以及 JavaScript 交互。
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq2">
+                        这个网站适配手机吗？
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        适配。页面使用了响应式栅格、可折叠的导航栏，以及 styles.css 中的媒体查询，
+                        手机和电脑上都能正常浏览。
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq3">
+                        我可以给站长留言吗？
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        当然可以，页面底部就有一个留言表单。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 小测验：由 script.js 中的 checkAnswer() 判断对错 -->
+        <section class="mt-5">
+            <h2 class="section-title h4 mb-4">小测验：世界上第一位程序员是谁？</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-primary" onclick="checkAnswer(false)">A. 图灵</button>
+                <button class="btn btn-outline-primary" onclick="checkAnswer(true)">B. 阿达·洛芙莱斯</button>
+                <button class="btn btn-outline-primary" onclick="checkAnswer(false)">C. 冯·诺依曼</button>
+            </div>
+            <p id="choiceResult" class="mt-4"></p>
+        </section>
+
+        <!-- 留言表单：由 script.js 校验并给出反馈 -->
+        <section class="mt-5" id="contact">
+            <h2 class="section-title h4 mb-4">给我留言</h2>
+            <form id="messageForm" class="bg-white rounded-4 shadow-sm p-4" novalidate>
+                <div class="mb-3">
+                    <label for="visitorName" class="form-label">你的昵称</label>
+                    <input type="text" class="form-control" id="visitorName" placeholder="例如：小明">
+                </div>
+                <div class="mb-3">
+                    <label for="visitorMessage" class="form-label">留言内容</label>
+                    <textarea class="form-control" id="visitorMessage" rows="3"
+                        placeholder="想对我说点什么？"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">提交</button>
+                <p id="formFeedback" class="mt-3 mb-0"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; <span id="year">2026</span> FireFlies · 保留所有权利</p>
+            <p class="mb-0 small">本站使用 Bootstrap 5 + 自定义 CSS + JavaScript 构建</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

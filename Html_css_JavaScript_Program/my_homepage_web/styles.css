@@ -1,0 +1,81 @@
+/* =========================================
+   FireFlies 个人主页 - 自定义样式表
+   ========================================= */
+
+/* 1. 全局字体与配色 */
+body {
+    font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    background-color: #f6f8fb;
+    color: #2b2d42;
+    line-height: 1.7;
+}
+
+/* 2. 首页 Hero 区块 */
+.hero-section {
+    background: linear-gradient(135deg, #e0ecff 0%, #f6f8fb 60%);
+    border-radius: 20px;
+    padding: 48px 20px;
+}
+
+/* 3. 头像 */
+.avatar {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(13, 110, 253, 0.25);
+}
+
+/* 4. 小节标题（左侧蓝色竖条装饰） */
+.section-title {
+    border-left: 5px solid #0d6efd;
+    padding-left: 12px;
+}
+
+/* 5. 卡片悬停效果 */
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(43, 45, 66, 0.15);
+}
+
+/* 6. 技能条 */
+.skill-track {
+    background-color: #e4e9f2;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    background-color: #0d6efd;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    transition: width 1.2s ease;
+}
+
+/* 7. 页脚 */
+.site-footer {
+    background-color: #212529;
+    color: #adb5bd;
+    padding: 20px 0;
+}
+
+/* 8. 响应式：小屏幕上缩小头像并减少间距 */
+@media (max-width: 576px) {
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .hero-section {
+        padding: 32px 12px;
+    }
+}

@@ -1,0 +1,54 @@
+Homepage Specification - FireFlies Personal Site
+================================================
+
+Pages: index.html, about_me.html, hobby.html, QandA.html
+Every page has the same navigation bar, so a visitor can reach
+every other page from any page.
+
+------------------------------------------------
+1. HTML tags used (10, excluding html/head/body/title)
+------------------------------------------------
+ 1. <nav>     - navigation bar at the top of every page
+ 2. <a>       - links between pages (navbar, buttons, cards)
+ 3. <ul>      - navigation and information lists
+ 4. <li>      - items inside the navigation list
+ 5. <main>    - main content area of each page
+ 6. <section> - content blocks (hero, skills, quiz, contact)
+ 7. <h1>      - main heading of each page
+ 8. <p>       - paragraphs of text
+ 9. <img>     - avatar image (my_prefix.jpg)
+10. <button>  - interactive buttons (random quote, quiz answers,
+                hobby filter, form submit)
+
+Other tags also used: div, span, h2, h3, footer, blockquote,
+form, label, input, textarea, ol, hr.
+
+------------------------------------------------
+2. CSS properties used (5, defined in styles.css)
+------------------------------------------------
+ 1. font-family   - sets the font of the whole site
+ 2. background-color - page, card and footer colors
+ 3. color         - text color
+ 4. padding       - spacing inside hero section and footer
+ 5. border-radius - rounded hero section, avatar and cards
+
+The stylesheet also uses width, height, margin, border,
+box-shadow, transition, transform and a media query; its main
+selectors are body, .hero-section, .avatar, .section-title,
+.card, .skill-fill, .site-footer and a @media block.
+
+------------------------------------------------
+3. Bootstrap
+------------------------------------------------
+The site uses Bootstrap 5: the responsive navbar with a collapse
+menu on small screens, the grid system (container/row/col), cards,
+buttons and the accordion component, so the layout adapts to both
+mobile and desktop screens.
+
+------------------------------------------------
+4. JavaScript
+------------------------------------------------
+JavaScript (script.js) makes the site interactive: it greets the
+visitor according to the time of day, shows a random quote,
+animates the skill bars, filters hobby cards by category, checks
+the quiz answer and validates the message form.

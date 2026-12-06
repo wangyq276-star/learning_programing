@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        知识问答
+    </title>
+    <link rel="stylesheet" href="basic.css">
+</head>
+
+<body>
+
+    <main>
+        <h3>
+            世界上第一位程序员是谁？
+        </h3>
+        <button onclick="checkChoice(this, false)">
+            A. 图灵
+        </button>
+        <button onclick="checkChoice(this, true)">
+            B. 阿达 • 洛芙莱斯
+        </button>
+        <button onclick="checkChoice(this, false)">
+            C. 冯诺依曼
+        </button>
+        <p id="choiceResult">
+        </p>
+
+        <hr>
+
+        <h3>
+            今夕是何年？
+        </h3>
+        <input type="text" id="textInput" placeholder="请输入答案: ">
+        <button onclick="checkText()">
+            提交答案
+        </button>
+        <p id="textResult">
+        </p>
+
+        <hr>
+
+
+        <script src="basic.js">
+        </script>
+
+    </main>
+    <footer class="page-footer">
+        <address>
+            made by fireflies
+        </address>
+        <small>
+            &copy;2026 fireflies
+        </small>
+    </footer>
+</body>
+
+
+</html>

@@ -1,0 +1,57 @@
+body {
+    background-color: wheat;
+    font-family: "Microsoft YaHei", sans-serif;
+    padding: 20px;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+.page-footer {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+}
+
+button {
+    background-color: #d7d428bf;
+    padding: 8px 16px;
+    margin-right: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.correct {
+    background-color: green !important;
+    color: wheat;
+}
+
+.wrong {
+    background-color: red !important;
+    color: wheat;
+}
+
+#textInput {
+    width: 260px;
+    height: 40px;
+    padding: 10 14px;
+    font-size: 15px;
+    font-weight: 1000;
+    font-family: "Microsoft YaHei", sans-serif;
+    color: #f07832;
+    border: 1px solid #ccc;
+    background-color: #eee2d8;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#choiceResult,
+#textResult {
+    min-height: 1.5em;
+    margin: 8px 0;
+    line-height: 1.5;
+}
