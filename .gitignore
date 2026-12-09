@@ -47,3 +47,7 @@ Desktop.ini
 *.db
 *.jpg
 images/
+
+# ---- 模型参数文件 ----
+*.pth
+*.params
