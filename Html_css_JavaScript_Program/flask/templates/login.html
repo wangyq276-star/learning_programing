@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>用户登录</h2>
+    <!-- action 指向后端处理这个请求的路径 -->
+    <form action="/login" method="post">
+        <label>用户名：</label>
+        <!-- 这里的 name="username" 就是后端 request.form.get('username') 的依据 -->
+        <input type="text" name="username" placeholder="请输入用户名">
+        <button type="submit">提交</button>
+    </form>
+</body>
+
+</html>

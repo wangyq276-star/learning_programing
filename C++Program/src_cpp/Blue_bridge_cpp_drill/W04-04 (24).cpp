@@ -16,17 +16,81 @@
 输出
 对于每一组测试数据，输出一行，如果可以得到24，输出“YES”；否则，输出“NO”。
 */
+#include <cmath>
 #include <iostream>
+#include <vector>
 using namespace std;
 
-int a, b, c, d;
+bool DFS(vector<double> nums) {
+    if (nums.size() == 1) {
+        return (abs(nums[0] - 24.0) < 1e-4);
+    }
+    for (int i = 0; i < nums.size() - 1; i++) {
+        for (int j = i + 1; j < nums.size(); j++) {
+            vector<double> nums_less;
+            for (int addTo = 0; addTo < nums.size(); addTo++) {
+                if (addTo != i && addTo != j) {
+                    nums_less.push_back(nums[addTo]);
+                }
+            }
+            // 使用深度优先搜索六种情况
+            nums_less.push_back(nums[i] + nums[j]);
+            if (DFS(nums_less))
+                return true;
+            nums_less.pop_back();
+
+            nums_less.push_back(nums[i] - nums[j]);
+            if (DFS(nums_less))
+                return true;
+            nums_less.pop_back();
+
+            nums_less.push_back(nums[j] - nums[i]);
+            if (DFS(nums_less))
+                return true;
+            nums_less.pop_back();
+
+            nums_less.push_back(nums[i] * nums[j]);
+            if (DFS(nums_less))
+                return true;
+            nums_less.pop_back();
+
+            if (fabs(nums[j]) > 1e-12) {
+                nums_less.push_back(nums[i] / nums[j]);
+                if (DFS(nums_less))
+                    return true;
+                nums_less.pop_back();
+            }
+
+            if (fabs(nums[i]) > 1e-12) {
+                nums_less.push_back(nums[j] / nums[i]);
+                if (DFS(nums_less))
+                    return true;
+                nums_less.pop_back();
+            }
+        }
+    }
+    return false;
+}
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(0);
 
-    cin >> a >> b >> c >> d;
-    while (!(a == 0 && b == 0 && c == 0 && d == 0)) {
+    while (true) {
+        vector<double> nums;
+        for (int i = 0; i < 4; i++) {
+            double a;
+            cin >> a;
+            nums.push_back(a);
+        }
+        if (nums[0] == 0 && nums[1] == 0 && nums[2] == 0 && nums[3] == 0) {
+            break;
+        }
+        if (DFS(nums)) {
+            cout << "YES" << endl;
+        } else {
+            cout << "NO" << endl;
+        }
     }
 
     return 0;

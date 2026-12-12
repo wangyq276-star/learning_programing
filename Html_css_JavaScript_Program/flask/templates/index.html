@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<h1>
+    你好{{name}}!
+</h1>
+<form action="/submit" method="POST">
+    <select name="fruits">
+        {% for item in items %}
+        <option value="{{ item }}">
+            {{item}}
+        </option>
+        {% endfor %}
+    </select>
+    <button type="submit">
+        submit
+    </button>
+</form>
+
+
+
+
+</html>
