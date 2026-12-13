@@ -30,6 +30,7 @@ venv/
 .idea/
 *.iml
 *.sln.DotSettings.user
+*.vscode
 
 # ---- Java 扩展（redhat.java）在仓库根目录生成的元数据 ----
 .project
